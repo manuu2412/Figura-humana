@@ -43,4 +43,4 @@ A.addEventListener('input',e=>{const t=e.target;if(t.dataset.k&&cur){cur.d[t.dat
 else if(t.id=='q'){const q=t.value.toLowerCase();document.querySelectorAll('.row[data-t]').forEach(r=>r.style.display=r.dataset.t.includes(q)?'':'none');document.querySelectorAll('.g').forEach(g=>g.style.display=[...g.querySelectorAll('.row')].some(r=>r.style.display!='none')?'':'none')}
 else if(t.id=='dx'){cur.dx=t.value;save()}});
 A.addEventListener('change',e=>{const t=e.target;if(t.classList.contains('sw')){const n=+t.dataset.n,s=new Set(cur[fig]);t.checked?s.add(n):s.delete(n);cur[fig]=[...s].sort((a,b)=>a-b);save();const bt=document.querySelector(`.seg button[data-k="${fig}"]`);if(bt)bt.textContent=`${FIG[fig]} (${cur[fig].length})`}else if(t.dataset.k&&cur){cur.d[t.dataset.k]=t.value;save()}});
-R();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+R();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
